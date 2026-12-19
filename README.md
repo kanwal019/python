@@ -1,6 +1,6 @@
-# Python Learning Notebooks
+# Python Learning Notebooks and Scripts
 
-A collection of 18 Jupyter notebooks for learning Python through short examples, exercises, and interactive demos. Topics include basic syntax, strings, collections, Boolean values, operators, iteration tools, conditional statements, loops, functions, variable scope, object-oriented programming, file handling, user input validation, interactive list updates, and a two-player tic-tac-toe game with turn tracking and replay.
+Learn Python with 18 Jupyter notebooks and a set of short scripts. The [notebooks](#notebook-guide) cover basic syntax through object-oriented programming and include a two-player tic-tac-toe game. The [scripts](#running-the-scripts) show how to import functions from modules and packages and how Python distinguishes running a file from importing it.
 
 ## Notebook Guide
 
@@ -32,12 +32,49 @@ Start with the introduction, then explore the topics below. All notebooks are in
 ```text
 notebooks/        Jupyter notebooks for lessons, exercises, and demos
 files/            Sample text files used by the file-handling notebook
+modules/          A reusable function in my_module.py
+packages/         A package with a nested subpackages/ directory
 example.py        Standalone greeting and list example
-requirements.txt  Existing package notes (see setup below)
+my_program.py     Imports and calls functions from modules/ and packages/
+one.py, two.py    Direct execution and import examples
+requirements.txt  Python import statements for reference
 LICENSE           MIT license
 ```
 
-## Setup
+## Running the Scripts
+
+Run these commands from the repository root with Python 3. The scripts need no third-party packages. For a quick check, run `python example.py` to print a greeting and a list of fruits.
+
+### Modules and Packages
+
+```powershell
+python my_program.py
+```
+
+[`my_program.py`](my_program.py) imports `my_func` directly from [`modules/my_module.py`](modules/my_module.py). It then imports two modules, [`script`](packages/script.py) and [`subscript`](packages/subpackages/subscript.py). Both define a function named `display`. The module names in `script.display()` and `subscript.display()` tell Python which function to call.
+
+### Running a File vs. Importing It
+
+Run [`one.py`](one.py) first, then run [`two.py`](two.py) and compare the output.
+
+```powershell
+python one.py
+python two.py
+```
+
+When you run `one.py` directly, Python sets its `__name__` to `"__main__"`. When `two.py` imports it, Python sets the imported module's `__name__` to `"one"`. The top-level `print()` in `one.py` runs in both cases, but the `if __name__ == "__main__"` check selects a different message.
+
+The output of `python two.py` shows that the import finishes before `two.py` prints its own message and calls `one.func()`.
+
+```text
+This is one.py
+one.py is being imported
+This is two.py
+Function in one.py
+two.py is being run directly
+```
+
+## Notebook Setup
 
 Use Python 3 with pip. Run these commands from the repository root in PowerShell:
 
@@ -49,13 +86,13 @@ python -m pip install jupyterlab ipywidgets
 
 JupyterLab provides the notebook interface. `ipywidgets` supports the tic-tac-toe and emoji-rain demos. The basic lessons primarily use Python's built-in features and standard library.
 
-The current [`requirements.txt`](requirements.txt) contains `import numpy`, `import pandas`, and `import requests` rather than pip requirement entries, so it cannot currently be used with `pip install -r requirements.txt`. If you want these additional packages for experimentation, install them directly:
+[`requirements.txt`](requirements.txt) contains Python import statements for NumPy, pandas, Requests, and IPython. These statements are invalid in a pip requirements file, so `pip install -r requirements.txt` will fail. JupyterLab installs IPython. To experiment with the other packages, install them directly.
 
 ```powershell
 python -m pip install numpy pandas requests
 ```
 
-## Running the Examples
+## Running the Notebooks
 
 With the virtual environment active, start JupyterLab from the repository root:
 
@@ -66,12 +103,6 @@ jupyter lab
 Open a notebook in `notebooks/` and select the Python kernel associated with `.venv`. Run cells from top to bottom because later examples often depend on variables created or modified earlier. Restart the kernel when you want to begin with a clean state.
 
 You can also open the notebooks in VS Code with the Python and Jupyter extensions and select `.venv` as the notebook kernel.
-
-To run the standalone example from the repository root:
-
-```powershell
-python example.py
-```
 
 ### Notes for Specific Notebooks
 
