@@ -1,4 +1,6 @@
-import numpy
-import pandas
-import requests
-import IPython
+ipython
+ipywidgets
+jupyterlab
+numpy
+pandas
+requests
