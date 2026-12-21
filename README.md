@@ -38,7 +38,7 @@ packages/         A package with a nested subpackages/ directory
 example.py        Standalone greeting and list example
 my_program.py     Imports and calls functions from modules/ and packages/
 one.py, two.py    Direct execution and import examples
-requirements.txt  Python import statements for reference
+requirements.txt  Packages for the notebooks and extra practice
 LICENSE           MIT license
 ```
 
@@ -82,16 +82,10 @@ Use Python 3 with pip. Run these commands from the repository root in PowerShell
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install jupyterlab ipywidgets
+python -m pip install -r requirements.txt
 ```
 
-JupyterLab provides the notebook interface. `ipywidgets` supports the tic-tac-toe and emoji-rain demos. The basic lessons primarily use Python's built-in features and standard library.
-
-[`requirements.txt`](requirements.txt) contains Python import statements for NumPy, pandas, Requests, and IPython. These statements are invalid in a pip requirements file, so `pip install -r requirements.txt` will fail. JupyterLab installs IPython. To experiment with the other packages, install them directly.
-
-```powershell
-python -m pip install numpy pandas requests
-```
+JupyterLab provides the notebook interface. The tic-tac-toe and emoji-rain demos use IPython display functions and `ipywidgets`. [`requirements.txt`](requirements.txt) also includes NumPy, pandas, and Requests for extra practice.
 
 ## Running the Notebooks
 
