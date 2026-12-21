@@ -1,5 +1,14 @@
-a=1
-b=2
+'''
+A simple Python script to demonstrate pylint functionality.
+'''
 
-print(a)
-print(B)
+def myfunc():
+    '''
+    A simple function
+    '''
+    first = 1
+    second = 2
+    print(first)
+    print(second)
+
+myfunc()    
