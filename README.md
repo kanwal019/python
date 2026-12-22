@@ -1,6 +1,6 @@
 # Python Learning Notebooks and Scripts
 
-Learn Python with 19 Jupyter notebooks and a set of short scripts. The [notebooks](#notebook-guide) cover basic syntax through object-oriented programming and include a two-player tic-tac-toe game. The [scripts](#running-the-scripts) show how to import functions from modules and packages and how Python distinguishes running a file from importing it.
+Learn Python with 19 Jupyter notebooks and a set of short scripts. The [notebooks](#notebook-guide) cover basic syntax through object-oriented programming and include a two-player tic-tac-toe game. The [scripts](#running-the-scripts) show how to import functions, check whether a file is running directly, and [test a function with `unittest`](#unit-testing).
 
 ## Notebook Guide
 
@@ -43,6 +43,9 @@ scripts/
     main_guard/
         demo_module.py  Compare direct execution with importing
         import_demo.py  Import demo_module and call its function
+    unit_testing/
+        cap.py          Convert text to title case
+        test_cap.py     Test single words and phrases with unittest
 requirements.txt        Packages for the notebooks and extra practice
 LICENSE                 MIT license
 ```
@@ -86,6 +89,18 @@ This is import_demo.py
 Function in demo_module.py
 import_demo.py is being run directly
 ```
+
+### Unit Testing
+
+The `cap_text()` function in [`cap.py`](scripts/unit_testing/cap.py) uses `str.title()` to convert text to title case. [`test_cap.py`](scripts/unit_testing/test_cap.py) uses Python’s built-in `unittest` module to check that `"hello"` becomes `"Hello"` and `"hello world"` becomes `"Hello World"`.
+
+Run both tests from the repository root. The `-v` flag shows each test name and result.
+
+```powershell
+python -m unittest discover -s scripts/unit_testing -v
+```
+
+If both tests pass, the output ends with `OK`.
 
 ## Notebook Setup
 
