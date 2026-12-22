@@ -31,48 +31,60 @@ Start with the introduction, then explore the topics below. All notebooks are in
 ## Repository Layout
 
 ```text
-notebooks/        Jupyter notebooks for lessons, exercises, and demos
-files/            Sample text files used by the file-handling notebook
-modules/          A reusable function in my_module.py
-packages/         A package with a nested subpackages/ directory
-example.py        Standalone greeting and list example
-my_program.py     Imports and calls functions from modules/ and packages/
-one.py, two.py    Direct execution and import examples
-requirements.txt  Packages for the notebooks and extra practice
-LICENSE           MIT license
+notebooks/              Jupyter lessons, exercises, and demos
+files/                  Sample text files for the file-handling notebook
+scripts/
+    hello_world.py      Print a greeting and a list of fruits
+    pylint_example.py   Practice checking a script with Pylint
+    imports/
+        package_demo.py Call functions from modules and packages
+        modules/        Standalone module
+        packages/       Package with a nested subpackage
+    main_guard/
+        demo_module.py  Compare direct execution with importing
+        import_demo.py  Import demo_module and call its function
+requirements.txt        Packages for the notebooks and extra practice
+LICENSE                 MIT license
 ```
 
 ## Running the Scripts
 
-Run these commands from the repository root with Python 3. The scripts need no third-party packages. For a quick check, run `python example.py` to print a greeting and a list of fruits.
+Run the scripts from the repository root with Python 3. They need no third-party packages. Start with the greeting and the number-printing example.
+
+```powershell
+python scripts/hello_world.py
+python scripts/pylint_example.py
+```
+
+If you have Pylint installed, run `python -m pylint scripts/pylint_example.py` to check the second script.
 
 ### Modules and Packages
 
 ```powershell
-python my_program.py
+python scripts/imports/package_demo.py
 ```
 
-[`my_program.py`](my_program.py) imports `my_func` directly from [`modules/my_module.py`](modules/my_module.py). It then imports two modules, [`script`](packages/script.py) and [`subscript`](packages/subpackages/subscript.py). Both define a function named `display`. The module names in `script.display()` and `subscript.display()` tell Python which function to call.
+[`package_demo.py`](scripts/imports/package_demo.py) imports `my_func` directly from [`modules/my_module.py`](scripts/imports/modules/my_module.py). It also imports two modules, [`script`](scripts/imports/packages/script.py) and [`subscript`](scripts/imports/packages/subpackages/subscript.py). Both define a function named `display`. The module names in `script.display()` and `subscript.display()` tell Python which function to call.
 
 ### Running a File vs. Importing It
 
-Run [`one.py`](one.py) first, then run [`two.py`](two.py) and compare the output.
+Run [`demo_module.py`](scripts/main_guard/demo_module.py) first, then run [`import_demo.py`](scripts/main_guard/import_demo.py) and compare the output.
 
 ```powershell
-python one.py
-python two.py
+python scripts/main_guard/demo_module.py
+python scripts/main_guard/import_demo.py
 ```
 
-When you run `one.py` directly, Python sets its `__name__` to `"__main__"`. When `two.py` imports it, Python sets the imported module's `__name__` to `"one"`. The top-level `print()` in `one.py` runs in both cases, but the `if __name__ == "__main__"` check selects a different message.
+When you run `demo_module.py` directly, Python sets its `__name__` to `"__main__"`. When `import_demo.py` imports it, Python sets the imported module's `__name__` to `"demo_module"`. The top-level `print()` in `demo_module.py` runs in both cases, but the `if __name__ == "__main__"` check selects a different message.
 
-The output of `python two.py` shows that the import finishes before `two.py` prints its own message and calls `one.func()`.
+The output of `python scripts/main_guard/import_demo.py` shows that the import finishes before `import_demo.py` prints its own message and calls `demo_module.func()`.
 
 ```text
-This is one.py
-one.py is being imported
-This is two.py
-Function in one.py
-two.py is being run directly
+This is demo_module.py
+demo_module.py is being imported
+This is import_demo.py
+Function in demo_module.py
+import_demo.py is being run directly
 ```
 
 ## Notebook Setup
