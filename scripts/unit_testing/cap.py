@@ -8,4 +8,4 @@ def cap_text(text):
     Returns:
         str: The text with the first letter of each word capitalized.
     """
-    return text.capitalize()
+    return text.title()
